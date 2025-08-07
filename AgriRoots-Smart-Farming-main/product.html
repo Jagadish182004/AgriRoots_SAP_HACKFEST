@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriRoots | Plant Identifier</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+      body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* Multi-layered realistic agricultural background */
+            background: 
+                /* Animated floating particles */
+                radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(76, 175, 80, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(139, 195, 74, 0.1) 0%, transparent 50%),
+                
+                /* Organic texture overlay */
+                linear-gradient(135deg, 
+                    rgba(157, 76, 175, 0.95) 0%, 
+                    rgba(74, 193, 195, 0.85) 25%, 
+                    rgba(165, 214, 167, 0.75) 50%, 
+                    rgba(221, 230, 200, 0.85) 75%, 
+                    rgba(232, 233, 245, 0.95) 100%
+                ),
+                
+                /* Field pattern simulation */
+                repeating-linear-gradient(
+                    0deg,
+                    rgba(76, 175, 80, 0.1) 0px,
+                    rgba(76, 175, 80, 0.2) 1px,
+                    transparent 1px,
+                    transparent 40px
+                ),
+                repeating-linear-gradient(
+                    90deg,
+                    rgba(139, 195, 74, 0.1) 0px,
+                    rgba(139, 195, 74, 0.15) 1px,
+                    transparent 1px,
+                    transparent 60px
+                ),
+                
+                /* Base gradient mimicking fertile soil to sky */
+                linear-gradient(180deg, 
+                    #87CEEB 0%,     /* Sky blue */
+                    #98FB98 20%,    /* Pale green */
+                    #90EE90 40%,    /* Light green */
+                    #9ACD32 60%,    /* Yellow green */
+                    #8FBC8F 80%,    /* Dark sea green */
+                    #556B2F 100%    /* Dark olive green (soil) */
+                );
+            
+            background-attachment: fixed, fixed, local, local, fixed;
+            background-size: 
+                800px 800px,     /* Floating particles */
+                400px 400px,     /* More particles */
+                200px 200px,     /* Even more particles */
+                100% 100%,       /* Field rows horizontal */
+                100% 100%,       /* Field rows vertical */
+                100% 100%;       /* Base gradient */
+            
+            background-position: 
+                0% 0%,           /* Particles position 1 */
+                100% 100%,       /* Particles position 2 */
+                50% 50%,         /* Particles position 3 */
+                0% 0%,           /* Field pattern 1 */
+                0% 0%,           /* Field pattern 2 */
+                0% 0%;           /* Base gradient */
+            
+            background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat, no-repeat;
+            
+            /* Animated background movement */
+            animation: backgroundFlow 60s ease-in-out infinite;
+            
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            color: #333;
+            position: relative;
+        }
+
+        /* Background animation for organic movement */
+        @keyframes backgroundFlow {
+            0% { 
+                background-position: 
+                    0% 0%, 100% 100%, 50% 50%, 0% 0%, 0% 0%, 0% 0%;
+            }
+            25% { 
+                background-position: 
+                    20% 10%, 80% 90%, 40% 60%, 5px 0%, 0% 5px, 0% 0%;
+            }
+            50% { 
+                background-position: 
+                    40% 20%, 60% 80%, 60% 40%, 10px 0%, 0% 10px, 0% 0%;
+            }
+            75% { 
+                background-position: 
+                    60% 30%, 40% 70%, 30% 70%, 5px 0%, 0% 5px, 0% 0%;
+            }
+            100% { 
+                background-position: 
+                    0% 0%, 100% 100%, 50% 50%, 0% 0%, 0% 0%, 0% 0%;
+            }
+        }
+
+        /* Atmospheric overlay for depth */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                /* Sun rays effect */
+                radial-gradient(ellipse at top, rgba(255, 255, 255, 0.3) 0%, transparent 70%),
+                /* Morning mist effect */
+                linear-gradient(to bottom, 
+                    rgba(255, 255, 255, 0.4) 0%, 
+                    rgba(255, 255, 255, 0.1) 30%, 
+                    transparent 70%,
+                    rgba(76, 175, 80, 0.05) 100%
+                );
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Organic floating elements */
+     body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    background-image: 
+        /* Bright green leaf */
+        radial-gradient(ellipse 16px 40px at 15% 25%, rgba(50, 205, 50, 0.4) 0%, transparent 60%),
+        /* Olive green leaf */
+        radial-gradient(ellipse 20px 45px at 85% 75%, rgba(107, 142, 35, 0.35) 0%, transparent 40%),
+        /* Violet-pink leaf */
+        radial-gradient(ellipse 14px 30px at 45% 15%, rgba(186, 85, 211, 0.4) 0%, transparent 50%),
+        /* Pale yellow leaf */
+        radial-gradient(ellipse 18px 38px at 75% 45%, rgba(255, 255, 153, 0.3) 0%, transparent 70%),
+        /* Light mint leaf */
+        radial-gradient(ellipse 15px 36px at 25% 85%, rgba(193, 255, 193, 0.35) 0%, transparent 80%);
+
+    background-size: 500px 500px, 700px 700px, 400px 400px, 600px 600px, 450px 450px;
+    animation: floatingElements 45s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+
+        @keyframes floatingElements {
+            0%, 100% { 
+                background-position: 0% 0%, 100% 100%, 50% 0%, 0% 100%, 100% 50%; 
+                opacity: 0.6;
+            }
+            50% { 
+                background-position: 100% 100%, 0% 0%, 0% 100%, 100% 0%, 50% 100%; 
+                opacity: 0.8;
+            }
+        }
+
+    :root {
+      --primary: #4CAF50;
+      --primary-dark: #388E3C;
+      --secondary: #FF9800;
+      --text: #333;
+      --text-light: #666;
+      --bg: #f8f9fa;
+      --card-bg: #fff;
+      --error: #f44336;
+      --success: #4CAF50;
+      --warning: #FFC107;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    
+    .logo i {
+      font-size: 2.5rem;
+      color: var(--primary);
+    }
+    
+    .logo h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(to right, var(--primary), var(--primary-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .search-container {
+      display: flex;
+      background: var(--card-bg);
+      border-radius: 50px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      margin-bottom: 2rem;
+      transition: all 0.3s ease;
+    }
+    
+    .search-container:focus-within {
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.12);
+      transform: translateY(-2px);
+    }
+    
+    #plantInput {
+      flex: 1;
+      padding: 1.25rem 1.5rem;
+      border: none;
+      outline: none;
+      font-size: 1.1rem;
+      background: transparent;
+    }
+    
+    #searchBtn {
+      padding: 0 2rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    #searchBtn:hover {
+      background: var(--primary-dark);
+    }
+    
+    #searchBtn:disabled {
+      background: #a5d6a7;
+      cursor: not-allowed;
+    }
+    
+    #status {
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+      display: none;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    .loading {
+      background: rgba(255, 193, 7, 0.15);
+      color: var(--warning);
+    }
+    
+    .error {
+      background: rgba(244, 67, 54, 0.15);
+      color: var(--error);
+    }
+    
+    .success {
+      background: rgba(76, 175, 80, 0.15);
+      color: var(--success);
+    }
+    
+    .plant-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      display: none;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeIn 0.5s ease forwards;
+    }
+    
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .plant-header {
+      position: relative;
+      height: 250px;
+      overflow: hidden;
+    }
+    
+    #plantImage {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .plant-header:hover #plantImage {
+      transform: scale(1.05);
+    }
+    
+    .plant-name {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+      padding: 1.5rem;
+      color: white;
+    }
+    
+    .plant-name h2 {
+      font-size: 2rem;
+      margin-bottom: 0.25rem;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    .plant-name .scientific-name {
+      font-size: 1rem;
+      opacity: 0.9;
+      font-weight: 300;
+    }
+    
+    .plant-body {
+      padding: 2rem;
+    }
+    
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    
+    .detail-card {
+      background: rgba(76, 175, 80, 0.05);
+      border-radius: 10px;
+      padding: 1.25rem;
+      border-left: 4px solid var(--primary);
+    }
+    
+    .detail-card h3 {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+    
+    .detail-card p {
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+    
+    .water-level {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    
+    .water-low {
+      background: rgba(244, 67, 54, 0.1);
+      color: var(--error);
+    }
+    
+    .water-medium {
+      background: rgba(255, 193, 7, 0.1);
+      color: #FFA000;
+    }
+    
+    .water-high {
+      background: rgba(76, 175, 80, 0.1);
+      color: var(--success);
+    }
+    
+    .growth-stages {
+      margin-top: 2rem;
+    }
+    
+    .growth-stages h3 {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 1rem;
+    }
+    
+    .stage-card {
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 1rem;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    
+    .stage-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .stage-card h4 {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin-bottom: 0.5rem;
+    }
+    
+    .care-tips {
+      margin-top: 2rem;
+      background: rgba(33, 150, 243, 0.05);
+      border-radius: 10px;
+      padding: 1.5rem;
+      border-left: 4px solid #2196F3;
+    }
+    
+    .care-tips h3 {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      color: #2196F3;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .care-tips ul {
+      padding-left: 1.25rem;
+    }
+    
+    .care-tips li {
+      margin-bottom: 0.5rem;
+      position: relative;
+    }
+    
+    .care-tips li::before {
+      content: "•";
+      color: #2196F3;
+      font-weight: bold;
+      display: inline-block;
+      width: 1em;
+      margin-left: -1em;
+    }
+    
+    @media (max-width: 768px) {
+      .container {
+        padding: 1.5rem;
+      }
+      
+      .logo h1 {
+        font-size: 2rem;
+      }
+      
+      .search-container {
+        flex-direction: column;
+        border-radius: 12px;
+      }
+      
+      #searchBtn {
+        padding: 1rem;
+        justify-content: center;
+      }
+      
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .plant-header {
+        height: 200px;
+      }
+    }
+   
+  #backHomeBtn {
+    margin: 20px auto;
+    display: block;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 500;
+    color: white;
+    background-color: #4CAF50;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+  }
+
+  #backHomeBtn:hover {
+    background-color: #388E3C;
+    transform: scale(1.03);
+  }
+  .tagline {
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: #2e7d32;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    font-style: italic;
+    letter-spacing: 0.5px;
+    text-shadow: 1px 1px 2px rgba(0, 100, 0, 0.1);
+}
+
+
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <i class="fas fa-leaf"></i>
+        <h1>AgriRoots Plants Details search bar</h1>
+      </div>
+      <p class="tagline">Discover the secrets of your plants</p>
+    </header>
+    
+    <div class="search-container">
+      <input type="text" id="plantInput" placeholder="Search for plants by name..." autofocus>
+      <button id="searchBtn">
+        <i class="fas fa-search"></i> Search
+      </button>
+    </div>
+    
+    <div id="status">
+      <i class="fas fa-spinner fa-spin"></i>
+      <span>Searching plant database...</span>
+    </div>
+    
+    <div id="plantResult" class="plant-card">
+      <div class="plant-header">
+        <img id="plantImage" class="plant-image" src="" alt="Plant image">
+        <div class="plant-name">
+          <h2 id="plantName">Plant Name</h2>
+          <div class="scientific-name" id="scientificName">Scientific name</div>
+        </div>
+      </div>
+      
+      <div class="plant-body">
+        <div class="detail-grid">
+          <div class="detail-card">
+            <h3>Family</h3>
+            <p id="plantFamily">Rosaceae</p>
+          </div>
+          <div class="detail-card">
+            <h3>Sunlight</h3>
+            <p id="plantSunlight">Full sun</p>
+          </div>
+          <div class="detail-card">
+            <h3>Watering</h3>
+            <p id="plantWatering">Moderate</p>
+          </div>
+          <div class="detail-card">
+            <h3>Days to Ripen</h3>
+            <p id="plantRipening">30-45 days</p>
+          </div>
+        </div>
+        
+        <div class="growth-stages">
+          <h3><i class="fas fa-tint"></i> Watering Guide</h3>
+          <div class="stages-grid" id="growthStages">
+            <!-- Filled by JavaScript -->
+          </div>
+        </div>
+        
+        <div class="care-tips">
+          <h3><i class="fas fa-clipboard-list"></i> Care Tips</h3>
+          <ul id="plantCareTips">
+            <!-- Filled by JavaScript -->
+          </ul>
+        </div>
+      </div>
+    </div>
+    <button id="backHomeBtn" onclick="goBackToHome()">⬅️ Back to Home</button>
+
+  </div>
+
+  <script>
+    // Using Perenual API
+    const API_KEY = 'sk-5wWh6890446d61a3f1167'; // Free tier key
+    const BASE_URL = 'https://perenual.com/api/v2';
+
+    // Fallback data for common plants
+    const FALLBACK_DATA = {
+      strawberry: {
+        common_name: "Strawberry",
+        scientific_name: ["Fragaria × ananassa"],
+        family: "Rosaceae",
+        watering: "Keep soil consistently moist",
+        sunlight: ["Full sun"],
+        cycle: "Perennial",
+        watering_guide: {
+          seedling: "Medium",
+          vegetative: "High",
+          flowering: "High",
+          fruiting: "High"
+        },
+        ripening_days: "28-35",
+        care_tips: [
+          "Plant in well-drained soil",
+          "Provide full sun (6-10 hours daily)",
+          "Mulch to retain moisture and keep fruits clean",
+          "Replace plants every 3-4 years for best production"
+        ],
+        image_url: "https://images.unsplash.com/photo-1602778176139-1a8d58a80c4c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+      },
+      blueberry: {
+        common_name: "Blueberry",
+        scientific_name: ["Vaccinium sect. Cyanococcus"],
+        family: "Ericaceae",
+        watering: "Keep soil consistently moist",
+        sunlight: ["Full sun", "Partial shade"],
+        cycle: "Perennial",
+        watering_guide: {
+          seedling: "Medium",
+          vegetative: "High",
+          flowering: "High",
+          fruiting: "High"
+        },
+        ripening_days: "60-70",
+        care_tips: [
+          "Requires acidic soil (pH 4.0-5.2)",
+          "Needs consistent moisture, especially during fruiting",
+          "Prune in late winter to encourage new growth",
+          "Net plants to protect from birds"
+        ],
+        image_url: "https://images.unsplash.com/photo-1498557850523-fd3d118b962e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+      },
+      apple: {
+        common_name: "Apple",
+        scientific_name: ["Malus domestica"],
+        family: "Rosaceae",
+        watering: "Deep watering weekly",
+        sunlight: ["Full sun"],
+        cycle: "Perennial",
+        watering_guide: {
+          seedling: "Medium",
+          vegetative: "Medium",
+          flowering: "High",
+          fruiting: "High"
+        },
+        ripening_days: "120-150",
+        care_tips: [
+          "Plant in full sun with good air circulation",
+          "Water deeply but infrequently to encourage deep roots",
+          "Requires winter chilling to produce fruit",
+          "Thin fruits to improve size and quality"
+        ],
+        image_url: "https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+      },
+      
+      "dragon fruit": {
+        common_name: "Dragon Fruit",
+        scientific_name: ["Hylocereus undatus"],
+        family: "Cactaceae",
+        watering: "Allow soil to dry between watering",
+        sunlight: ["Full sun"],
+        cycle: "Perennial",
+        watering_guide: {
+          seedling: "Low",
+          vegetative: "Medium",
+          flowering: "High",
+          fruiting: "Medium"
+        },
+        ripening_days: "30-40",
+        care_tips: [
+          "Needs well-drained soil and full sun",
+          "Water sparingly - overwatering causes root rot",
+          "Requires support as it's a climbing cactus",
+          "Hand-pollinate flowers for better fruit set"
+        ],
+        image_url: "https://th.bing.com/th/id/OIP._Sfy_MGgcc6dGL6HjtNRwAAAAA?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3"
+      },
+      
+  "saffron": {
+    common_name: "Saffron",
+    scientific_name: ["Crocus sativus"],
+    family: "Iridaceae",
+    watering: "Moderate, avoid waterlogging",
+    sunlight: ["Full sun"],
+    cycle: "Perennial",
+    watering_guide: {
+      seedling: "Low",
+      vegetative: "Medium",
+      flowering: "Medium",
+      fruiting: "N/A"
+    },
+    ripening_days: "40-50",
+    care_tips: [
+      "Requires well-drained soil",
+      "Avoid overwatering to prevent bulb rot",
+      "Plant in sunny, dry locations",
+      "Harvest stigmas carefully and dry immediately"
+    ],
+    image_url: "https://images.unsplash.com/photo-1615474479676-57c9f13c0b64?auto=format&fit=crop&w=1000&q=80"
+  },
+
+  "avocado": {
+    common_name: "Avocado",
+    scientific_name: ["Persea americana"],
+    family: "Lauraceae",
+    watering: "Keep soil evenly moist",
+    sunlight: ["Full sun"],
+    cycle: "Perennial",
+    watering_guide: {
+      seedling: "High",
+      vegetative: "High",
+      flowering: "Medium",
+      fruiting: "Medium"
+    },
+    ripening_days: "150-180",
+    care_tips: [
+      "Well-draining soil is essential",
+      "Sensitive to frost and root rot",
+      "Needs cross-pollination for good yield",
+      "Mulch and protect from wind"
+    ],
+    image_url: "https://images.unsplash.com/photo-1600857781925-cde7a6fdb39e?auto=format&fit=crop&w=1000&q=80"
+  },
+
+  "asparagus": {
+    common_name: "Asparagus",
+    scientific_name: ["Asparagus officinalis"],
+    family: "Asparagaceae",
+    watering: "Moderate, do not overwater",
+    sunlight: ["Full sun"],
+    cycle: "Perennial",
+    watering_guide: {
+      seedling: "Medium",
+      vegetative: "Medium",
+      flowering: "N/A",
+      fruiting: "N/A"
+    },
+    ripening_days: "730-1095 (2-3 years to harvest)",
+    care_tips: [
+      "Plant crowns in trenches",
+      "Do not harvest in the first year",
+      "Mulch to control weeds",
+      "Cut back after foliage dies"
+    ],
+    image_url: "https://images.unsplash.com/photo-1587815071315-51e64b6c7786?auto=format&fit=crop&w=1000&q=80"
+  },
+
+  "artichoke": {
+    common_name: "Artichoke",
+    scientific_name: ["Cynara scolymus"],
+    family: "Asteraceae",
+    watering: "Regular deep watering",
+    sunlight: ["Full sun"],
+    cycle: "Perennial (in warm climates)",
+    watering_guide: {
+      seedling: "Medium",
+      vegetative: "High",
+      flowering: "High",
+      fruiting: "High"
+    },
+    ripening_days: "85-100",
+    care_tips: [
+      "Needs cool weather for bud formation",
+      "Cut back after harvest",
+      "Requires rich, well-draining soil",
+      "Divide clumps every few years"
+    ],
+    image_url: "https://images.unsplash.com/photo-1575936123452-b67c3203c357?auto=format&fit=crop&w=1000&q=80"
+  },
+
+  "cherry": {
+    common_name: "Cherry",
+    scientific_name: ["Prunus avium"],
+    family: "Rosaceae",
+    watering: "Deep, infrequent watering",
+    sunlight: ["Full sun"],
+    cycle: "Perennial",
+    watering_guide: {
+      seedling: "Medium",
+      vegetative: "Medium",
+      flowering: "High",
+      fruiting: "High"
+    },
+    ripening_days: "55-75",
+    care_tips: [
+      "Needs winter chilling for fruit set",
+      "Protect from birds",
+      "Prune in winter for shape",
+      "Avoid wet feet (root rot)"
+    ],
+    image_url: "https://images.unsplash.com/photo-1590502593741-04323f23008a?auto=format&fit=crop&w=1000&q=80"
+  },
+
+  "bell_pepper": {
+    common_name: "Bell Pepper",
+    scientific_name: ["Capsicum annuum"],
+    family: "Solanaceae",
+    watering: "Keep consistently moist",
+    sunlight: ["Full sun"],
+    cycle: "Annual",
+    watering_guide: {
+      seedling: "Medium",
+      vegetative: "High",
+      flowering: "High",
+      fruiting: "High"
+    },
+    ripening_days: "60-90",
+    care_tips: [
+      "Needs warm soil to thrive",
+      "Mulch to retain moisture",
+      "Support branches with heavy fruit",
+      "Avoid water on foliage to prevent disease"
+    ],
+    image_url: "https://images.unsplash.com/photo-1600956131319-409c3a2df2d3?auto=format&fit=crop&w=1000&q=80"
+  },
+
+  "broccoli": {
+    common_name: "Broccoli",
+    scientific_name: ["Brassica oleracea var. italica"],
+    family: "Brassicaceae",
+    watering: "Consistent, even watering",
+    sunlight: ["Full sun"],
+    cycle: "Annual",
+    watering_guide: {
+      seedling: "High",
+      vegetative: "High",
+      flowering: "Medium",
+      fruiting: "N/A"
+    },
+    ripening_days: "50-70",
+    care_tips: [
+      "Prefers cool weather",
+      "Feed with nitrogen-rich fertilizer",
+      "Harvest before flower heads open",
+      "Watch for cabbage worms"
+    ],
+    image_url: "https://images.unsplash.com/photo-1604908554025-f53e7b7f20c7?auto=format&fit=crop&w=1000&q=80"
+  },
+
+  "cauliflower": {
+    common_name: "Cauliflower",
+    scientific_name: ["Brassica oleracea var. botrytis"],
+    family: "Brassicaceae",
+    watering: "Keep soil moist",
+    sunlight: ["Full sun"],
+    cycle: "Annual",
+    watering_guide: {
+      seedling: "High",
+      vegetative: "High",
+      flowering: "Medium",
+      fruiting: "N/A"
+    },
+    ripening_days: "55-100",
+    care_tips: [
+      "Sensitive to temperature extremes",
+      "Tie leaves over curds to blanch",
+      "Prefers rich, moist soil",
+      "Protect from pests like aphids"
+    ],
+    image_url: "https://images.unsplash.com/photo-1584270354949-1b3b34d25223?auto=format&fit=crop&w=1000&q=80"
+  },
+
+  "rambutan": {
+    common_name: "Rambutan",
+    scientific_name: ["Nephelium lappaceum"],
+    family: "Sapindaceae",
+    watering: "Keep consistently moist",
+    sunlight: ["Full sun"],
+    cycle: "Perennial",
+    watering_guide: {
+      seedling: "High",
+      vegetative: "High",
+      flowering: "Medium",
+      fruiting: "Medium"
+    },
+    ripening_days: "100-120",
+    care_tips: [
+      "Needs tropical climate",
+      "Mulch to retain soil moisture",
+      "Requires good drainage",
+      "Pollination improves with more trees"
+    ],
+    image_url: "https://images.unsplash.com/photo-1615014982455-0f8f52b25914?auto=format&fit=crop&w=1000&q=80"
+  },
+
+  "fig": {
+    common_name: "Fig",
+    scientific_name: ["Ficus carica"],
+    family: "Moraceae",
+    watering: "Deep watering every 1-2 weeks",
+    sunlight: ["Full sun"],
+    cycle: "Perennial",
+    watering_guide: {
+      seedling: "Medium",
+      vegetative: "Medium",
+      flowering: "Low",
+      fruiting: "Medium"
+    },
+    ripening_days: "60-90",
+    care_tips: [
+      "Plant in warm, dry location",
+      "Figs prefer slightly acidic soil",
+      "Prune after harvest",
+      "Protect from frost in winter"
+    ],
+    image_url: "https://images.unsplash.com/photo-1593866999822-b17b810a9625?auto=format&fit=crop&w=1000&q=80"
+  },
+
+  "lettuce": {
+    common_name: "Lettuce",
+    scientific_name: ["Lactuca sativa"],
+    family: "Asteraceae",
+    watering: "Keep soil moist, not soggy",
+    sunlight: ["Full sun", "Partial shade"],
+    cycle: "Annual",
+    watering_guide: {
+      seedling: "High",
+      vegetative: "Medium",
+      flowering: "N/A",
+      fruiting: "N/A"
+    },
+    ripening_days: "30-60",
+    care_tips: [
+      "Grow in cool weather",
+      "Bolts quickly in heat",
+      "Harvest in the morning",
+      "Use mulch to retain moisture"
+    ],
+    image_url: "https://images.unsplash.com/photo-1584275141904-c34e5dcf3b59?auto=format&fit=crop&w=1000&q=80"
+  }
+};
+
+  
+    
+
+    // DOM Elements
+    const plantInput = document.getElementById('plantInput');
+    const searchBtn = document.getElementById('searchBtn');
+    const statusDiv = document.getElementById('status');
+    const resultDiv = document.getElementById('plantResult');
+    
+    // Initialize the app
+    function init() {
+      resultDiv.style.display = 'none';
+      statusDiv.style.display = 'none';
+      
+      // Focus the input field on page load
+      plantInput.focus();
+    }
+    
+    // Main search function
+    async function searchPlant() {
+      const plantName = plantInput.value.trim().toLowerCase();
+      
+      // Reset UI
+      statusDiv.style.display = 'none';
+      resultDiv.style.display = 'none';
+      searchBtn.disabled = true;
+      
+      if (!plantName) {
+        showStatus('Please enter a plant name', 'error');
+        searchBtn.disabled = false;
+        return;
+      }
+      
+      showStatus('Searching plant database...', 'loading');
+      
+      try {
+        let plantData;
+        
+        // Try API first
+        try {
+          const searchUrl = `${BASE_URL}/species-list?key=${API_KEY}&q=${encodeURIComponent(plantName)}`;
+          const searchResponse = await fetch(searchUrl);
+          
+          if (!searchResponse.ok) throw new Error(`API error: ${searchResponse.status}`);
+          
+          const searchData = await searchResponse.json();
+          
+          if (!searchData.data || searchData.data.length === 0) {
+            throw new Error('No plants found with that name');
+          }
+          
+          // Get the first result
+          const plantId = searchData.data[0].id;
+          
+          // Get detailed information
+          const detailsUrl = `${BASE_URL}/species/details/${plantId}?key=${API_KEY}`;
+          const detailsResponse = await fetch(detailsUrl);
+          
+          if (!detailsResponse.ok) throw new Error(`Details error: ${detailsResponse.status}`);
+          
+          plantData = await detailsResponse.json();
+          plantData.searchResult = searchData.data[0]; // Store search result
+          
+        } catch (apiError) {
+          console.warn('API failed, using fallback:', apiError);
+          // Use fallback if available
+          const fallbackKey = Object.keys(FALLBACK_DATA).find(key => 
+            key.includes(plantName) || plantName.includes(key)
+          );
+          
+          if (fallbackKey) {
+            plantData = { data: FALLBACK_DATA[fallbackKey] };
+          } else {
+            throw new Error('Plant not found in database');
+          }
+        }
+        
+        // Display the plant data
+        displayPlant(plantData.data, plantData.searchResult);
+        showStatus('Plant information loaded!', 'success');
+        
+      } catch (error) {
+        console.error('Search error:', error);
+        showStatus(`Error: ${error.message}`, 'error');
+      } finally {
+        searchBtn.disabled = false;
+      }
+    }
+    
+    // Display plant information
+    function displayPlant(details, searchResult) {
+      // Safely get values with fallbacks
+      const commonName = searchResult?.common_name || details?.common_name || 'Unknown Plant';
+      const scientificName = details?.scientific_name?.join(', ') || 'Unknown';
+      const family = details?.family || 'Unknown';
+      const sunlight = details?.sunlight?.join(', ') || 'Unknown';
+      const watering = details?.watering || 'Moderate';
+      const ripeningDays = details?.ripening_days || 'Unknown';
+      
+      // Set basic information
+      document.getElementById('plantName').textContent = commonName;
+      document.getElementById('scientificName').textContent = scientificName;
+      document.getElementById('plantFamily').textContent = family;
+      document.getElementById('plantSunlight').textContent = sunlight;
+      document.getElementById('plantWatering').textContent = watering;
+      document.getElementById('plantRipening').textContent = ripeningDays;
+      
+      // Set plant image (with multiple fallbacks)
+      const plantImage = document.getElementById('plantImage');
+      if (searchResult?.default_image?.regular_url) {
+        plantImage.src = searchResult.default_image.regular_url;
+      } else if (details?.image_url) {
+        plantImage.src = details.image_url;
+      } else {
+        plantImage.src = `https://source.unsplash.com/800x600/?${encodeURIComponent(commonName)},plant`;
+      }
+      
+      // Create watering guide with fallbacks
+      const wateringGuide = details?.watering_guide || {
+        seedling: 'Medium',
+        vegetative: 'High',
+        flowering: 'High',
+        fruiting: 'High'
+      };
+      
+      // Create growth stages display
+      const stagesContainer = document.getElementById('growthStages');
+      stagesContainer.innerHTML = '';
+      
+      for (const [stage, level] of Object.entries(wateringGuide)) {
+        const stageCard = document.createElement('div');
+        stageCard.className = 'stage-card';
+        stageCard.innerHTML = `
+          <h4>${stage.charAt(0).toUpperCase() + stage.slice(1)}</h4>
+          <div class="water-level ${getWaterClass(level)}">
+            <i class="fas fa-tint"></i> ${level}
+          </div>
+        `;
+        stagesContainer.appendChild(stageCard);
+      }
+      
+      // Create care tips (from API or fallback)
+      const careTipsContainer = document.getElementById('plantCareTips');
+      careTipsContainer.innerHTML = '';
+      
+      const careTips = details?.care_tips || [
+        "Provide adequate sunlight",
+        "Water according to growth stage",
+        "Monitor for pests and diseases"
+      ];
+      
+      careTips.forEach(tip => {
+        const li = document.createElement('li');
+        li.textContent = tip;
+        careTipsContainer.appendChild(li);
+      });
+      
+      // Show the result card with animation
+      resultDiv.style.display = 'block';
+    }
+    
+    function getWaterClass(level) {
+      level = level?.toLowerCase() || 'medium';
+      return level.includes('high') ? 'water-high' : 
+             level.includes('low') ? 'water-low' : 'water-medium';
+    }
+    
+    function showStatus(message, type) {
+      const icon = type === 'loading' ? 'fa-spinner fa-spin' : 
+                  type === 'error' ? 'fa-exclamation-circle' : 'fa-check-circle';
+      
+      statusDiv.innerHTML = `
+        <i class="fas ${icon}"></i>
+        <span>${message}</span>
+      `;
+      statusDiv.className = type;
+      statusDiv.style.display = 'flex';
+    }
+    
+    // Event listeners
+    searchBtn.addEventListener('click', searchPlant);
+    plantInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') searchPlant();
+    });
+    
+    // Initialize the app
+    init();
+    function goBackToHome() {
+  window.location.href = "ui.html";
+}
+
+  </script>
+</body>
+</html>

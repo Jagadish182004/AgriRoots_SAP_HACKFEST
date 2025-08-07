@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+       body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(76, 175, 80, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(139, 195, 74, 0.1) 0%, transparent 50%),
+        linear-gradient(135deg, 
+            rgba(157, 76, 175, 0.95) 0%, 
+            rgba(74, 193, 195, 0.85) 25%, 
+            rgba(165, 214, 167, 0.75) 50%, 
+            rgba(221, 230, 200, 0.85) 75%, 
+            rgba(232, 233, 245, 0.95) 100%
+        ),
+        repeating-linear-gradient(
+            0deg,
+            rgba(76, 175, 80, 0.1) 0px,
+            rgba(76, 175, 80, 0.2) 1px,
+            transparent 1px,
+            transparent 40px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            rgba(139, 195, 74, 0.1) 0px,
+            rgba(139, 195, 74, 0.15) 1px,
+            transparent 1px,
+            transparent 60px
+        ),
+        linear-gradient(180deg, 
+            #87CEEB 0%,     
+            #98FB98 20%,    
+            #90EE90 40%,    
+            #9ACD32 60%,    
+            #8FBC8F 80%,    
+            #556B2F 100%    
+        );
+
+    background-attachment: fixed, fixed, local, local, fixed;
+    background-size: 
+        800px 800px,
+        400px 400px,
+        200px 200px,
+        100% 100%,
+        100% 100%,
+        100% 100%;
+
+    background-position: 
+        0% 0%,
+        100% 100%,
+        50% 50%,
+        0% 0%,
+        0% 0%,
+        0% 0%;
+
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat, no-repeat;
+
+    animation: backgroundFlow 60s ease-in-out infinite;
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #333;
+    position: relative;
+}
+
+/* Animated background movement */
+@keyframes backgroundFlow {
+    0% { 
+        background-position: 
+            0% 0%, 100% 100%, 50% 50%, 0% 0%, 0% 0%, 0% 0%;
+    }
+    25% { 
+        background-position: 
+            20% 10%, 80% 90%, 40% 60%, 5px 0%, 0% 5px, 0% 0%;
+    }
+    50% { 
+        background-position: 
+            40% 20%, 60% 80%, 60% 40%, 10px 0%, 0% 10px, 0% 0%;
+    }
+    75% { 
+        background-position: 
+            60% 30%, 40% 70%, 30% 70%, 5px 0%, 0% 5px, 0% 0%;
+    }
+    100% { 
+        background-position: 
+            0% 0%, 100% 100%, 50% 50%, 0% 0%, 0% 0%, 0% 0%;
+    }
+}
+
+/* Light fog/mist and rays overlay */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(ellipse at top, rgba(255, 255, 255, 0.3) 0%, transparent 70%),
+        linear-gradient(to bottom, 
+            rgba(255, 255, 255, 0.4) 0%, 
+            rgba(255, 255, 255, 0.1) 30%, 
+            transparent 70%,
+            rgba(76, 175, 80, 0.05) 100%
+        );
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Floating leaf-like shapes */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    background-image: 
+        radial-gradient(ellipse 16px 40px at 15% 25%, rgba(50, 205, 50, 0.4) 0%, transparent 60%),
+        radial-gradient(ellipse 20px 45px at 85% 75%, rgba(107, 142, 35, 0.35) 0%, transparent 40%),
+        radial-gradient(ellipse 14px 30px at 45% 15%, rgba(186, 85, 211, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 18px 38px at 75% 45%, rgba(255, 255, 153, 0.3) 0%, transparent 70%),
+        radial-gradient(ellipse 15px 36px at 25% 85%, rgba(193, 255, 193, 0.35) 0%, transparent 80%);
+
+    background-size: 500px 500px, 700px 700px, 400px 400px, 600px 600px, 450px 450px;
+    animation: floatingElements 45s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes floatingElements {
+    0%, 100% { 
+        background-position: 0% 0%, 100% 100%, 50% 0%, 0% 100%, 100% 50%; 
+        opacity: 0.6;
+    }
+    50% { 
+        background-position: 100% 100%, 0% 0%, 0% 100%, 100% 0%, 50% 100%; 
+        opacity: 0.8;
+    }
+}
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 15px 30px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            max-width: 900px;
+            margin: 0 auto 30px auto;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #4CAF50, #2196F3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .nav-btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+        }
+
+        .nav-btn.active {
+            background: #2e7d32;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .main-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+            min-height: 500px;
+        }
+
+        .profile-sidebar {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            width: 300px;
+            padding: 40px 30px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            margin-bottom: 20px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .profile-name {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .profile-email {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .profile-stats {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .stat-value {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .profile-content {
+            flex: 1;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .content-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .edit-btn {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .edit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid #f0f0f0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .info-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-value {
+            font-size: 18px;
+            color: #333;
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+        .info-icon {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #4CAF50;
+        }
+
+        .activity-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid #f0f0f0;
+        }
+
+        .activity-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .activity-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: background 0.3s ease;
+        }
+
+        .activity-item:hover {
+            background: #e9ecef;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        .activity-details {
+            flex: 1;
+        }
+
+        .activity-text {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 3px;
+        }
+
+        .activity-time {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(244, 67, 54, 0.4);
+        }
+
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .error-message {
+            background: #ffebee;
+            color: #c62828;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ffcdd2;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+                padding: 20px;
+            }
+
+            .nav-buttons {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .container {
+                flex-direction: column;
+                max-width: 500px;
+            }
+
+            .profile-sidebar {
+                width: 100%;
+                padding: 30px 20px;
+            }
+
+            .profile-content {
+                padding: 30px 20px;
+            }
+
+            .content-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .nav-item {
+            padding: 12px 24px;
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            text-transform: capitalize;
+        }
+
+        .nav-item:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+        }
+               #backHomeBtn {
+    margin: 20px auto;
+    display: block;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 500;
+    color: white;
+    background-color: #4CAF50;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+  }
+
+  #backHomeBtn:hover {
+    background-color: #388E3C;
+    transform: scale(1.03);
+  }
+               #backHomeBtn1 {
+    margin: 20px auto;
+    display: block;
+    padding-left: 20%;
+    padding-right: 20%;
+    padding-top: 1%;
+    padding-bottom: 1%;
+    font-size: 20px;
+    font-weight: 500;
+    color: white;
+    background-color: #4CAF50;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+  }
+
+  #backHomeBtn1:hover {
+    background-color: #388E3C;
+    transform: scale(1.03);
+  }
+    </style>
+</head>
+<body>
+                 <button id="backHomeBtn1" >PROFILE</button>
+
+
+    <div class="main-content">
+        <div class="container">
+            <div class="profile-sidebar">
+                <div class="profile-avatar" id="profileAvatar">👤</div>
+                <div class="profile-name" id="profileName">Loading...</div>
+                <div class="profile-email" id="profileEmail">Loading...</div>
+                
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Member Since</span>
+                        <span class="stat-value" id="memberSince">Loading...</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Last Login</span>
+                        <span class="stat-value" id="lastLogin">Loading...</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Status</span>
+                        <span class="stat-value" id="userStatus">🟢 Online</span>
+                    </div>
+                </div>
+
+                <button class="logout-btn" onclick="logout()">
+                    🚪 Logout
+                </button>
+            </div>
+
+            <div class="profile-content">
+                <div id="errorContainer"></div>
+                
+                <!-- <div class="content-header">
+                    <h1 class="content-title">Profile Information</h1>
+                    <button class="edit-btn" onclick="editProfile()">
+                        ✏️ Edit Profile
+                    </button>
+                </div> -->
+
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-icon">👤</div>
+                        <div class="info-label">Username</div>
+                        <div class="info-value" id="usernameDisplay">Loading...</div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">📧</div>
+                        <div class="info-label">Email Address</div>
+                        <div class="info-value" id="emailDisplay">Loading...</div>
+                    </div>
+
+                    <!-- <div class="info-card">
+                        <div class="info-icon">🔐</div>
+                        <div class="info-label">Password</div>
+                        <div class="info-value">••••••••</div>
+                    </div> -->
+
+                    <!-- <div class="info-card">
+                        <div class="info-icon">📱</div>
+                        <div class="info-label">Phone Number</div>
+                        <div class="info-value">Not provided</div>
+                    </div> -->
+                </div>
+
+                <div class="activity-section">
+                    <h2 class="activity-title">
+                        📊 Recent Activity
+                    </h2>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon">🔐</div>
+                            <div class="activity-details">
+                                <div class="activity-text">Successfully logged in</div>
+                                <div class="activity-time" id="loginTime">Loading...</div>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">✅</div>
+                            <div class="activity-details">
+                                <div class="activity-text">Account verified</div>
+                                <div class="activity-time">Account active</div>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">👤</div>
+                            <div class="activity-details">
+                                <div class="activity-text">Profile created</div>
+                                <div class="activity-time" id="registrationTime">Loading...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+             <button id="backHomeBtn" onclick="goBackToHome()">⬅️ Back to Home</button>
+
+    <script>
+        // Function to show error messages
+        function showError(message) {
+            const errorContainer = document.getElementById('errorContainer');
+            errorContainer.innerHTML = `<div class="error-message">${message}</div>`;
+        }
+
+        // Function to clear error messages
+        function clearError() {
+            document.getElementById('errorContainer').innerHTML = '';
+        }
+
+        // Function to set loading state
+        function setLoadingState(isLoading) {
+            const container = document.querySelector('.container');
+            if (isLoading) {
+                container.classList.add('loading');
+            } else {
+                container.classList.remove('loading');
+            }
+        }
+
+        // Function to fetch user data from server
+        function fetchUserDataFromServer() {
+            setLoadingState(true);
+            clearError();
+
+            fetch("get_user.php")
+                .then(response => response.json())
+                .then(data => {
+                    setLoadingState(false);
+                    
+                    if (data.error) {
+                        showError("Session expired. Please log in again.");
+                        setTimeout(() => {
+                            window.location.href = "index.html";
+                        }, 2000);
+                        return;
+                    }
+
+                    // Update profile information
+                    document.getElementById('profileName').textContent = data.username;
+                    document.getElementById('profileEmail').textContent = data.email;
+                    document.getElementById('usernameDisplay').textContent = data.username;
+                    document.getElementById('emailDisplay').textContent = data.email;
+
+                    // Update profile avatar with first letter of username
+                    const firstLetter = data.username.charAt(0).toUpperCase();
+                    document.getElementById('profileAvatar').textContent = firstLetter;
+
+                    // Update timestamps
+                    document.getElementById('loginTime').textContent = data.last_login;
+                    document.getElementById('lastLogin').textContent = data.last_login;
+                    document.getElementById('memberSince').textContent = data.registration_date;
+                    document.getElementById('registrationTime').textContent = `Member since ${data.registration_date}`;
+                    document.getElementById('userStatus').textContent = `🟢 ${data.status}`;
+                })
+                .catch(error => {
+                    setLoadingState(false);
+                    console.error('Error fetching user data:', error);
+                    showError("Failed to load user data. Please refresh the page.");
+                });
+        }
+
+        // Function to edit profile (simplified version)
+        function editProfile() {
+            alert('Profile editing feature will be implemented soon!');
+            // You can implement a modal or redirect to an edit page
+        }
+
+        // Function to logout
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                setLoadingState(true);
+                
+                fetch("logout.php")
+                    .then(response => response.json())
+                    .then(data => {
+                        setLoadingState(false);
+                        alert('Logged out successfully!');
+                        window.location.href = 'index.html';
+                    })
+                    .catch(error => {
+                        setLoadingState(false);
+                        console.error('Logout error:', error);
+                        // Still redirect even if there's an error
+                        window.location.href = 'index.html';
+                    });
+            }
+        }
+
+        // Initialize the page when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            fetchUserDataFromServer();
+        });
+
+        // Navigation event listeners
+        document.getElementById('product').addEventListener('click', () => window.location.href = 'product.html');
+        document.getElementById('home').addEventListener('click', () => window.location.href = 'ui.html');
+        document.getElementById('help').addEventListener('click', () => window.location.href = 'help.html');
+        document.getElementById('contact').addEventListener('click', () => window.location.href = 'contact.html');
+
+          init();
+    function goBackToHome() {
+  window.location.href = "ui.html";
+}
+    </script>
+</body>
+</html>
